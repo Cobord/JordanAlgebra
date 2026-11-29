@@ -71,6 +71,10 @@
         "JordanDiagramCheck.chain_finite_at_two",
         "JordanDiagramCheck.genus_identity_class",
         "JordanDiagramCheck.hermite_finite",
+        "JordanDiagramCheck.strong_approximation",
+        "JordanDiagramCheck.genus_classes",
+        "JordanDiagramCheck.mass_change_of_level",
+        "JordanDiagramCheck.genus_local_correction",
         "JordanDiagramCheck.forms_galois_cohomology"
     ],
     "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

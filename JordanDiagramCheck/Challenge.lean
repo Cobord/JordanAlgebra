@@ -641,6 +641,96 @@ theorem genus_identity_class {E : Type} [AddCommGroup E] [Module ℚ E]
         Nat.card (AdelicGenus.chainAut B b) := by
   sorry
 
+/-- **Strong approximation for `ℚ`**. Every finite adele of `ℚ` is a rational number plus an adele
+integral at every prime. -/
+theorem strong_approximation (a : IsDedekindDomain.FiniteAdeleRing ℤ ℚ) :
+    ∃ q : ℚ, ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ,
+      a v - algebraMap ℚ (IsDedekindDomain.FiniteAdeleRing ℤ ℚ) q v ∈
+        v.adicCompletionIntegers ℚ := by
+  sorry
+
+/-- **The classes of the adelic genus are chains**. In the set-up of `genus_identity_class`, an
+element `g` of `G(𝔸_f)` gives the chain with members `Lᵢ^g = Wᵢ ∩ g (Ô' Lᵢ)`: the vectors of the
+`ℚ`-span `Wᵢ` of `bᵢ` whose image `1 ⊗ x` in `𝔸_f ⊗ E` is carried by `g⁻¹` into the span of `bᵢ`
+over the adeles `Ô'` integral at every odd prime. The stabilizer `Γ ∩ g K g⁻¹` of the class of `g`
+has the order of the automorphism group of this chain, the isometries of `E` preserving every
+`Lᵢ^g`. So the mass of the genus is `∑ 1 / #Aut(Lᵢ^g)`, one chain for each class. -/
+theorem genus_classes {E : Type} [AddCommGroup E] [Module ℚ E]
+    (B : LinearMap.BilinForm ℚ E) {ι : Type} {κ : ι → Type} [∀ i, Fintype (κ i)]
+    (b : ∀ i, κ i → E) :
+    (∀ a : IsDedekindDomain.FiniteAdeleRing ℤ ℚ, a ∈ AdelicGenus.dyadicAdeles ↔
+        ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ, (2 : ℤ) ∉ v.asIdeal →
+          a v ∈ v.adicCompletionIntegers ℚ) ∧
+      (∀ x : E, AdelicGenus.toAf x = (1 : IsDedekindDomain.FiniteAdeleRing ℤ ℚ) ⊗ₜ[ℚ] x) ∧
+      (∀ i, AdelicGenus.memberSpan b i = Submodule.span ℚ (Set.range (b i))) ∧
+      (∀ i, AdelicGenus.adelicMember b i = Submodule.span AdelicGenus.dyadicAdeles
+        (Set.range fun k => AdelicGenus.toAf (b i k))) ∧
+      (∀ g i x, x ∈ AdelicGenus.classMember b g i ↔
+        x ∈ AdelicGenus.memberSpan b i ∧ g.symm (AdelicGenus.toAf x) ∈ AdelicGenus.adelicMember b i) ∧
+      (∀ g γ, γ ∈ AdelicGenus.classChainAut B b g ↔
+        (∀ x y, B (γ x) (γ y) = B x y) ∧ ∀ i x, γ x ∈ AdelicGenus.classMember b g i ↔
+          x ∈ AdelicGenus.classMember b g i) ∧
+      (∀ g : AdelicGenus.adelicGroup B b,
+        Nat.card (DoubleCoset.classAut (AdelicGenus.ratImage B b) (AdelicGenus.adelicLevel B b) g) =
+          Nat.card (AdelicGenus.classChainAut B b g.1)) ∧
+      AdelicGenus.genusMass B b = ∑ᶠ c : AdelicGenus.genus B b,
+        (Nat.card (AdelicGenus.classChainAut B b c.out.1) : ℚ)⁻¹ := by
+  sorry
+
+/-- **The mass under a change of level, and of a product.** The mass of `Γ \ G / K` is
+`∑ 1 / #(Γ ∩ g K g⁻¹)` over the classes. For `K' ≤ K` of finite index, with finitely many classes
+for `K`, `mass Γ K' = [K : K'] · mass Γ K`. For `Γ₁ × Γ₂` and `K₁ × K₂` in `G₁ × G₂`, with finitely
+many classes in each factor, the mass is the product of the masses. -/
+theorem mass_change_of_level {G : Type} [Group G] (Γ K K' : Subgroup G) (hle : K' ≤ K)
+    [(K'.subgroupOf K).FiniteIndex] [Finite (DoubleCoset.Quotient (Γ : Set G) K)]
+    {G₁ G₂ : Type} [Group G₁] [Group G₂] (Γ₁ K₁ : Subgroup G₁) (Γ₂ K₂ : Subgroup G₂)
+    [Finite (DoubleCoset.Quotient (Γ₁ : Set G₁) K₁)]
+    [Finite (DoubleCoset.Quotient (Γ₂ : Set G₂) K₂)] :
+    (∀ (L : Subgroup G) g δ, δ ∈ DoubleCoset.classAut Γ L g ↔ δ ∈ Γ ∧ g⁻¹ * δ * g ∈ L) ∧
+      (∀ L : Subgroup G, DoubleCoset.mass Γ L = ∑ᶠ c : DoubleCoset.Quotient (Γ : Set G) L,
+        (Nat.card (DoubleCoset.classAut Γ L c.out) : ℚ)⁻¹) ∧
+      DoubleCoset.mass Γ K' = (K'.relIndex K : ℚ) * DoubleCoset.mass Γ K ∧
+      DoubleCoset.mass (Γ₁.prod Γ₂) (K₁.prod K₂) =
+        DoubleCoset.mass Γ₁ K₁ * DoubleCoset.mass Γ₂ K₂ := by
+  sorry
+
+open Classical in
+/-- **The local correction between two genera.** In the set-up of `genus_identity_class`, take a
+second chain `b'` with the same `ℚ`-spans `Wᵢ`. The indicator of a set of primes is the adele
+that is `1` there and `0` elsewhere; for an idempotent `e`, `localize e g` acts as `g` on `e M` and
+as the identity on `(1 - e) M`, and the local part `K_p` of a level `K` consists of its elements
+acting trivially away from `p`. If the genus of `b` has finitely many classes and the levels `K`,
+`K'` of `b`, `b'` meet with finite index in each, then for some finite set `S` of primes
+`mass(L') · ∏_{p ∈ S} [K'_p : K_p ∩ K'_p] = mass(L) · ∏_{p ∈ S} [K_p : K_p ∩ K'_p]`, every local
+index being `1` at the primes outside `S`. -/
+theorem genus_local_correction {E : Type} [AddCommGroup E] [Module ℚ E]
+    (B : LinearMap.BilinForm ℚ E) {ι : Type} [Finite ι] {κ κ' : ι → Type} [∀ i, Fintype (κ i)]
+    [∀ i, Fintype (κ' i)] (b : ∀ i, κ i → E) (b' : ∀ i, κ' i → E)
+    (hspan : ∀ i, AdelicGenus.memberSpan b' i = AdelicGenus.memberSpan b i)
+    [Finite (AdelicGenus.genus B b)]
+    (hfin : (AdelicGenus.adelicStab B b').relIndex (AdelicGenus.adelicStab B b) ≠ 0)
+    (hfin' : (AdelicGenus.adelicStab B b).relIndex (AdelicGenus.adelicStab B b') ≠ 0) :
+    (∀ S v, AdelicGenus.indicator S v = if v ∈ S then 1 else 0) ∧
+      (∀ (e : AdelicGenus.Af) (he : IsIdempotentElem e)
+        (g : AdelicGenus.Af ⊗[ℚ] E ≃ₗ[AdelicGenus.Af] AdelicGenus.Af ⊗[ℚ] E) x,
+        AdelicGenus.localize e he g x = e • g x + (1 - e) • x) ∧
+      (∀ p (K : Subgroup (AdelicGenus.Af ⊗[ℚ] E ≃ₗ[AdelicGenus.Af] AdelicGenus.Af ⊗[ℚ] E)) k,
+        k ∈ AdelicGenus.localPart p K ↔ k ∈ K ∧
+          AdelicGenus.localize (1 - AdelicGenus.indicator {p})
+            (AdelicGenus.isIdempotentElem_indicator {p}).one_sub k = 1) ∧
+      ∃ S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ),
+        (∏ p ∈ S, ((AdelicGenus.adelicStab B b).relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b')) : ℚ)) *
+            AdelicGenus.genusMass B b' =
+          (∏ p ∈ S, ((AdelicGenus.adelicStab B b').relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b)) : ℚ)) *
+            AdelicGenus.genusMass B b ∧
+        ∀ p ∉ S, (AdelicGenus.adelicStab B b').relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b)) = 1 ∧
+          (AdelicGenus.adelicStab B b).relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b')) = 1 := by
+  sorry
+
 /-- **Forms of a diagram and Galois cohomology**. For a finite Galois extension `L/k` and a
 diagram `F` over `k`, the isomorphism classes of forms of `F` split by `L` (diagrams `F'` over `k`
 with `L ⊗ F' ≅ L ⊗ F`) are in bijection with `H¹(Gal(L/k), G_F(L))`, by sending `θ` to the cocycle

@@ -539,6 +539,80 @@ theorem genus_identity_class {E : Type} [AddCommGroup E] [Module ℚ E]
   ⟨fun _ => Iff.rfl, fun _ => AdelicGenus.mem_dyadic_iff, fun _ => rfl, fun _ => Iff.rfl, rfl,
     AdelicGenus.card_classAut_one hb⟩
 
+theorem strong_approximation (a : IsDedekindDomain.FiniteAdeleRing ℤ ℚ) :
+    ∃ q : ℚ, ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ,
+      a v - algebraMap ℚ (IsDedekindDomain.FiniteAdeleRing ℤ ℚ) q v ∈
+        v.adicCompletionIntegers ℚ :=
+  AdelicGenus.exists_sub_mem_integralAdeles a
+
+theorem genus_classes {E : Type} [AddCommGroup E] [Module ℚ E]
+    (B : LinearMap.BilinForm ℚ E) {ι : Type} {κ : ι → Type} [∀ i, Fintype (κ i)]
+    (b : ∀ i, κ i → E) :
+    (∀ a : IsDedekindDomain.FiniteAdeleRing ℤ ℚ, a ∈ AdelicGenus.dyadicAdeles ↔
+        ∀ v : IsDedekindDomain.HeightOneSpectrum ℤ, (2 : ℤ) ∉ v.asIdeal →
+          a v ∈ v.adicCompletionIntegers ℚ) ∧
+      (∀ x : E, AdelicGenus.toAf x = (1 : IsDedekindDomain.FiniteAdeleRing ℤ ℚ) ⊗ₜ[ℚ] x) ∧
+      (∀ i, AdelicGenus.memberSpan b i = Submodule.span ℚ (Set.range (b i))) ∧
+      (∀ i, AdelicGenus.adelicMember b i = Submodule.span AdelicGenus.dyadicAdeles
+        (Set.range fun k => AdelicGenus.toAf (b i k))) ∧
+      (∀ g i x, x ∈ AdelicGenus.classMember b g i ↔
+        x ∈ AdelicGenus.memberSpan b i ∧ g.symm (AdelicGenus.toAf x) ∈ AdelicGenus.adelicMember b i) ∧
+      (∀ g γ, γ ∈ AdelicGenus.classChainAut B b g ↔
+        (∀ x y, B (γ x) (γ y) = B x y) ∧ ∀ i x, γ x ∈ AdelicGenus.classMember b g i ↔
+          x ∈ AdelicGenus.classMember b g i) ∧
+      (∀ g : AdelicGenus.adelicGroup B b,
+        Nat.card (DoubleCoset.classAut (AdelicGenus.ratImage B b) (AdelicGenus.adelicLevel B b) g) =
+          Nat.card (AdelicGenus.classChainAut B b g.1)) ∧
+      AdelicGenus.genusMass B b = ∑ᶠ c : AdelicGenus.genus B b,
+        (Nat.card (AdelicGenus.classChainAut B b c.out.1) : ℚ)⁻¹ :=
+  ⟨fun _ => Iff.rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ _ => Iff.rfl,
+    fun _ _ => Iff.rfl, AdelicGenus.card_classAut, AdelicGenus.genusMass_eq⟩
+
+theorem mass_change_of_level {G : Type} [Group G] (Γ K K' : Subgroup G) (hle : K' ≤ K)
+    [(K'.subgroupOf K).FiniteIndex] [Finite (DoubleCoset.Quotient (Γ : Set G) K)]
+    {G₁ G₂ : Type} [Group G₁] [Group G₂] (Γ₁ K₁ : Subgroup G₁) (Γ₂ K₂ : Subgroup G₂)
+    [Finite (DoubleCoset.Quotient (Γ₁ : Set G₁) K₁)]
+    [Finite (DoubleCoset.Quotient (Γ₂ : Set G₂) K₂)] :
+    (∀ (L : Subgroup G) g δ, δ ∈ DoubleCoset.classAut Γ L g ↔ δ ∈ Γ ∧ g⁻¹ * δ * g ∈ L) ∧
+      (∀ L : Subgroup G, DoubleCoset.mass Γ L = ∑ᶠ c : DoubleCoset.Quotient (Γ : Set G) L,
+        (Nat.card (DoubleCoset.classAut Γ L c.out) : ℚ)⁻¹) ∧
+      DoubleCoset.mass Γ K' = (K'.relIndex K : ℚ) * DoubleCoset.mass Γ K ∧
+      DoubleCoset.mass (Γ₁.prod Γ₂) (K₁.prod K₂) =
+        DoubleCoset.mass Γ₁ K₁ * DoubleCoset.mass Γ₂ K₂ :=
+  ⟨fun _ _ _ => Iff.rfl, fun _ => by
+    unfold DoubleCoset.mass DoubleCoset.classSum
+    simp only [Pi.one_apply, mul_one], DoubleCoset.mass_of_le hle, DoubleCoset.mass_prod⟩
+
+open Classical in
+theorem genus_local_correction {E : Type} [AddCommGroup E] [Module ℚ E]
+    (B : LinearMap.BilinForm ℚ E) {ι : Type} [Finite ι] {κ κ' : ι → Type} [∀ i, Fintype (κ i)]
+    [∀ i, Fintype (κ' i)] (b : ∀ i, κ i → E) (b' : ∀ i, κ' i → E)
+    (hspan : ∀ i, AdelicGenus.memberSpan b' i = AdelicGenus.memberSpan b i)
+    [Finite (AdelicGenus.genus B b)]
+    (hfin : (AdelicGenus.adelicStab B b').relIndex (AdelicGenus.adelicStab B b) ≠ 0)
+    (hfin' : (AdelicGenus.adelicStab B b).relIndex (AdelicGenus.adelicStab B b') ≠ 0) :
+    (∀ S v, AdelicGenus.indicator S v = if v ∈ S then 1 else 0) ∧
+      (∀ (e : AdelicGenus.Af) (he : IsIdempotentElem e)
+        (g : AdelicGenus.Af ⊗[ℚ] E ≃ₗ[AdelicGenus.Af] AdelicGenus.Af ⊗[ℚ] E) x,
+        AdelicGenus.localize e he g x = e • g x + (1 - e) • x) ∧
+      (∀ p (K : Subgroup (AdelicGenus.Af ⊗[ℚ] E ≃ₗ[AdelicGenus.Af] AdelicGenus.Af ⊗[ℚ] E)) k,
+        k ∈ AdelicGenus.localPart p K ↔ k ∈ K ∧
+          AdelicGenus.localize (1 - AdelicGenus.indicator {p})
+            (AdelicGenus.isIdempotentElem_indicator {p}).one_sub k = 1) ∧
+      ∃ S : Finset (IsDedekindDomain.HeightOneSpectrum ℤ),
+        (∏ p ∈ S, ((AdelicGenus.adelicStab B b).relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b')) : ℚ)) *
+            AdelicGenus.genusMass B b' =
+          (∏ p ∈ S, ((AdelicGenus.adelicStab B b').relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b)) : ℚ)) *
+            AdelicGenus.genusMass B b ∧
+        ∀ p ∉ S, (AdelicGenus.adelicStab B b').relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b)) = 1 ∧
+          (AdelicGenus.adelicStab B b).relIndex
+            (AdelicGenus.localPart p (AdelicGenus.adelicStab B b')) = 1 :=
+  ⟨AdelicGenus.indicator_apply, fun _ _ _ _ => rfl, fun _ _ _ => Iff.rfl,
+    AdelicGenus.genusMass_local_correction hspan hfin hfin'⟩
+
 theorem forms_galois_cohomology {k L : Type u} [Field k] [Invertible (2 : k)] [Field L]
     [Algebra k L] [FiniteDimensional k L] [IsGalois k L] {I : Type w} [Category.{w'} I]
     (F : JordanDiagram.{u, u} k I) :
