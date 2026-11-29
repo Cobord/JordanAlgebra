@@ -4,7 +4,9 @@ module
 -- *Symmetries of Jordan Algebra Diagrams over Varying Base Rings*, built on the `Jordan` library.
 
 -- Symmetries of a single, already-formalized Jordan algebra (no diagrams).
+public import JordanDiagram.Algebra.AdelicApprox
 public import JordanDiagram.Algebra.AdelicGenus
+public import JordanDiagram.Algebra.AdelicLocal
 public import JordanDiagram.Algebra.Automorphism
 public import JordanDiagram.Algebra.BaseChange
 public import JordanDiagram.Algebra.ChainFinite
@@ -16,6 +18,8 @@ public import JordanDiagram.Algebra.Functor
 public import JordanDiagram.Algebra.FiniteSubgroupStabilizer
 public import JordanDiagram.Algebra.GaloisTwist
 public import JordanDiagram.Algebra.Generation
+public import JordanDiagram.Algebra.GenusClasses
+public import JordanDiagram.Algebra.GenusLocalCorrection
 public import JordanDiagram.Algebra.HermitianTwo
 public import JordanDiagram.Algebra.OctonionNorm
 public import JordanDiagram.Algebra.Orthogonal
@@ -31,6 +35,7 @@ public import JordanDiagram.Algebra.Tower
 -- General constructions missing from Mathlib (candidates for upstreaming).
 public import JordanDiagram.MathlibMissing.AnisotropicBound
 public import JordanDiagram.MathlibMissing.ClassSum
+public import JordanDiagram.MathlibMissing.ClassSumIndex
 public import JordanDiagram.MathlibMissing.FractionRingOrder
 public import JordanDiagram.MathlibMissing.GaloisDescent
 public import JordanDiagram.MathlibMissing.GrothendieckCocartesian
