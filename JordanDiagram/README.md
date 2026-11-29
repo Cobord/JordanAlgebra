@@ -66,6 +66,10 @@ The library has three parts:
 | [`TwistedDescent.lean`](Algebra/TwistedDescent.lean) | **Twisted Galois descent**: for a cocycle `a`, the fixed points of `a(σ) ∘ (σ ⊗ 1)` form a Jordan algebra `twistForm a` over `k` (`JordanAlgebra.ofSubmodule`) with `L ⊗ twistForm a ≅ L ⊗ B` (`twistIso`) whose cocycle is `a` (`twistAut_twistIso`). |
 | [`DyadicFinite.lean`](Algebra/DyadicFinite.lean) | **Finiteness at `2`.** `Z[1/2]` is discrete in `ℝ × ℚ₂` (`exists_int_of_norm_le_one`), so a rational form positive on nonzero vectors and anisotropic over `ℚ₂` has finitely many vectors of `Z[1/2]^ι` of a given value (`finite_setOf_zHalf`), and a group acting faithfully on a finite free `Z[1/2]`-module preserving such a form is finite (`finite_of_form`); e.g. `O(V, B)(Z[1/2])` (`finite_orthogonalGroup`). |
 | [`AdelicGenus.lean`](Algebra/AdelicGenus.lean) | **The adelic genus of a chain.** In a `ℚ`-vector space `E` with a form `B`, the members `Lᵢ` are the spans of linearly independent families `bᵢ` (`member`) over `Z[1/2]`, written as the rationals integral at every prime other than `2` (`dyadic`), which are exactly the images of `ZHalf` (`mem_dyadic_iff`). Over the finite adeles `𝔸_f` of `ℚ`: `G(𝔸_f)` (`adelicGroup`) is the group of isometries of `𝔸_f ⊗ E` preserving every `𝔸_f`-span, `Γ` (`ratImage`) its rational points, and `K` (`adelicLevel`) the stabilizer of the spans over the adeles integral at every odd prime (`dyadicAdeles`). The genus is `Γ \ G(𝔸_f) / K` (`genus`), with mass `genusMass`. A vector of `Wᵢ` whose image lies in the integral span lies in `Lᵢ` (`mem_member_of_toAf_mem`), so the stabilizer of the class of `1` has the order of the automorphism group of the chain (`card_classAut_one`). |
+| [`AdelicApprox.lean`](Algebra/AdelicApprox.lean) | **Strong approximation for `ℚ`.** Every finite adele is a rational number plus an adele integral at every prime, `𝔸_f = ℚ + Ẑ` (`exists_sub_mem_integralAdeles`), hence `𝔸_f = ℚ + Ô'` (`exists_sub_mem_dyadicAdeles`). At one prime, a rational approximation `m / (p^e n')` is split by Bézout into a part integral away from `p` and a part integral at `p` (`exists_local`). A finite family of adeles is made integral by one nonzero integer (`exists_nat_mul_mem_integralAdeles`). |
+| [`GenusClasses.lean`](Algebra/GenusClasses.lean) | **The classes of the adelic genus are chains.** Each `g ∈ G(𝔸_f)` gives the chain `Lᵢ^g = Wᵢ ∩ g (Ô' Lᵢ)` (`classMember`), the original chain for `g = 1` (`classMember_one`). By strong approximation the `Lᵢ^g` span `g (Ô' Lᵢ)` over `Ô'` (`mem_classSpan`). The stabilizer `Γ ∩ g K g⁻¹` of the class of `g` has the order of the automorphism group of `Lᵢ^g` (`card_classAut`), so the mass is `∑ 1 / #Aut(Lᵢ^g)` over the classes (`genusMass_eq`). |
+| [`AdelicLocal.lean`](Algebra/AdelicLocal.lean) | **Local parts of the level.** For an idempotent `e`, `localize e g` acts as `g` on `e M` and as the identity on `(1 - e) M`, a group homomorphism (`localize`); the part of `K` at `e` is the subgroup acting trivially on `(1 - e) M` (`part`). For the indicator of a set of primes (`indicator`) this gives the local level `K_p` (`localPart`). For levels closed under these restrictions and agreeing away from a finite set `S`, `[K : K ∩ K']` is the product of the local indices over `S` (`relIndex_eq_prod_local`), each `1` outside `S` (`relIndex_localPart_eq_one`). Stabilizers of `Ô'`-modules are closed under restriction (`localize_mem_stabSub`). |
+| [`GenusLocalCorrection.lean`](Algebra/GenusLocalCorrection.lean) | **The local correction between two genera.** Two chains with the same spans `Wᵢ` share the group `G(𝔸_f)` (`adelicGroup_eq`) and agree away from finitely many primes (`exists_finset_agree`), so the indices between their levels are products of local indices (`relIndex_adelicStab_eq_prod`), and `mass(L') · ∏_{p ∈ S} [K'_p : K_p ∩ K'_p] = mass(L) · ∏_{p ∈ S} [K_p : K_p ∩ K'_p]` (`genusMass_local_correction`), given finitely many classes and finite indices. |
 | [`ChainFinite.lean`](Algebra/ChainFinite.lean) | **Chains with anisotropic pieces.** For a chain `L₀ ⊆ ⋯ ⊆ Lₙ = M` whose members need not be direct summands, the pieces are `L₀` and `L_{j+1} ∩ L_j^⊥` (`chainPiece`). Over a domain, with finite free members and an anisotropic form, linear maps agreeing on the pieces agree on every member (`eq_of_forall_chainPiece`, via the adjugate of a Gram matrix). So over `Z[1/2]` the stabilizer of every member (`stabChain`) is finite when every piece is positive and anisotropic over `ℚ₂` (`ZHalf.finite_of_chainPiece`). |
 | [`StabilizerFinite.lean`](Algebra/StabilizerFinite.lean) | Under a `G`-invariant biadditive `ℚ`-valued form with `β(x, x) > 0` for `x ≠ 0`, the stabilizer of every finitely generated spanning subgroup is finite (`finite_stabilizer_of_form`), so `maximal_finite_iff` holds unconditionally (`maximal_finite_iff_of_form`). |
 | [`SquareZero.lean`](Algebra/SquareZero.lean) | For `e² = 0` and a Jordan derivation `D`, `1 + e D` is a Jordan automorphism (`sqZeroAut`), with `(1 + e D)(1 + e D') = 1 + e (D + D')` and, for `e² = e'² = 0`, commutator `1 + e e' [D, D']` (`sqZeroAut_commutator`). |
@@ -83,6 +87,7 @@ The library has three parts:
 | [`PowerSeriesMatrix.lean`](MathlibMissing/PowerSeriesMatrix.lean) | `Matrix.eq_one_of_pow_eq_one`: over a torsion-free `R`, a matrix over `R⟦X⟧` with constant term `1` and finite order is `1` (the kernel of `GL_n(R⟦X⟧) → GL_n(R)` is torsion-free). |
 | [`FractionRingOrder.lean`](MathlibMissing/FractionRingOrder.lean) | The ordered fraction field of a totally ordered ring: `FractionRing R` ordered by the cone `{a / b | ab ≥ 0}` (`posCone`) as an `IsStrictOrderedRing`, extending the order of `R` (`algebraMap_le_iff`), and the unique such order (`le_iff_of_order`). |
 | [`GaloisDescent.lean`](MathlibMissing/GaloisDescent.lean) | Galois descent for vector spaces over a finite Galois `L/k`: invariants of `L ⊗ M` are `1 ⊗ M` (`exists_tmul_of_forall_rTensor_eq`), and **Speiser's lemma** `L ⊗ V^ρ ≅ V` for a semilinear action (`bijective_liftBaseChange_fixedPoints`, via Dedekind's independence of characters). |
+| [`ClassSumIndex.lean`](MathlibMissing/ClassSumIndex.lean) | **The mass under a change of level.** For `K' ≤ K` of finite index and finitely many classes, `mass Γ K' = [K : K'] · mass Γ K` (`mass_of_le`), by orbit–stabilizer for `Γ ∩ g K g⁻¹` on `K / K'`; for commensurable levels `[K'' : K ∩ K''] · mass Γ K'' = [K : K ∩ K''] · mass Γ K` (`relIndex_mul_mass`); the mass of a product is the product of the masses (`mass_prod`). |
 | [`HermiteReduction.lean`](MathlibMissing/HermiteReduction.lean) | **Hermite reduction of positive definite integral forms.** For `A` indexed by `Option ι`, the integral Schur complement `A' = m D - a aᵀ` (`schur`) is positive definite, with `m · xᵀ A x = (m x₀ + a·y)² + yᵀ A' y` (`corner_mul_quad`) and `m · det A' = m^#ι · det A` (`corner_mul_det_schur`). A primitive vector is a column of a unimodular matrix (`exists_unimodular_col`, via the Smith normal form). **Hermite's inequality** `m^(n+1) ≤ c_{n+1} det A` for the minimum `m` (`hermite`), and **Hermite's finiteness theorem**: for each dimension and determinant, finitely many classes under `A ↦ Pᵀ A P` (`finite_classes`). |
 | [`ClassSum.lean`](MathlibMissing/ClassSum.lean) | For subgroups `Γ`, `K` of a group: the stabilizer `Γ ∩ g K g⁻¹` of a double coset (`DoubleCoset.classAut`), whose order depends only on the double coset (`card_classAut_mul_mul`); the class sum `∑_{Γ\G/K} f(g)/#(Γ ∩ gKg⁻¹)` (`classSum`) and the mass (`mass`), independent of representatives for bi-invariant `f` (`classSum_eq_of_rep`). |
 | [`AnisotropicBound.lean`](MathlibMissing/AnisotropicBound.lean) | Over a normed field with compact closed balls (`ℝ`, `ℚ_[p]`), an anisotropic quadratic form satisfies `c ‖v‖² ≤ ‖vᵀ A v‖` with `c > 0` (`Matrix.exists_pos_mul_norm_sq_le_norm`). |
@@ -160,17 +165,30 @@ are no `sorry`s. The headline results use only `propext`, `Classical.choice` and
      (`genusMass`). The class of `1` has stabilizer of the order of the chain's automorphism group
      (`card_classAut_one`). Working in one `ℚ`-space avoids the Hasse–Minkowski step needed to
      compare chains that are only locally isometric.
+   * Strong approximation for `ℚ`, `𝔸_f = ℚ + Ẑ` (`AdelicGenus.exists_sub_mem_integralAdeles`).
+     With it, every class `g` gives the chain `Lᵢ^g = Wᵢ ∩ g (Ô' Lᵢ)`, whose `Ô'`-span is
+     `g (Ô' Lᵢ)` (`mem_classSpan`), and the stabilizer `Γ ∩ gKg⁻¹` has the order of its
+     automorphism group (`card_classAut`). So the mass is `∑ 1/#Aut(Lᵢ^g)` over the classes
+     (`genusMass_eq`).
+   * Mass bookkeeping: the mass changes by the index under a finite-index change of level
+     (`DoubleCoset.mass_of_le`) and is multiplicative on products (`DoubleCoset.mass_prod`). For
+     two chains with the same spans, the masses differ by a product of local indices
+     `[K_p : K_p ∩ K'_p] / [K'_p : K_p ∩ K'_p]` over a finite set of primes, all other local
+     indices being `1` (`genusMass_local_correction`), given finitely many classes and finite
+     indices.
 
    Not done:
-   * the other classes: `g ↦` the chain with local members `gᵢ Lᵢ`, with stabilizer
-     `Γ ∩ gKg⁻¹` equal to its automorphism group, and every chain locally equal to one of these.
-     This needs every adelic lattice to come from a rational one;
+   * the converse matching: every chain in `E` locally isometric to the given one at every odd
+     prime arises as some `Lᵢ^g`, and two classes give isometric chains exactly when they are
+     equal;
    * the "only if" direction of the finiteness criterion, which needs the infiniteness half of
      item 1;
    * finitely many classes in a genus anisotropic at `2`. Hermite's finiteness theorem for
      positive definite integral forms is proved (`Hermite.finite_classes`); what remains is the
      passage from a `Z[1/2]`-genus to an integral one (the lattice at `2` invariant under the
-     compact group `O(ℚ₂)`), and from double cosets to lattices;
-   * the mass of a chain as the product of the masses of its pieces and of local indices at the
-     odd primes. The class sums make this a counting argument, given the items above; the mass
-     formula itself is not in Mathlib.
+     compact group `O(ℚ₂)`);
+   * the mass of a chain as the product of the masses of its pieces times the local correction.
+     What remains is identifying, for the orthogonally split chain with the same spans, the
+     group `G(𝔸_f)`, `Γ` and the level with the products of those of the pieces, so that
+     `mass_prod` applies; and the finiteness of the local indices, which is assumed;
+   * the mass formula itself, which is not in Mathlib.
