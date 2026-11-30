@@ -54,6 +54,11 @@ permitted axioms, and is accepted by the kernel.
 | `octonion_nonsingular` | The polar form of the generalized octonion norm is nonsingular exactly when `a`, `b`, `c` are units |
 | `hermitian_two` | `!![ρ+α, x; x̄, ρ-α] ↦ ((x, α), ρ)` is a linear, multiplicative bijection from Hermitian `2 × 2` octonionic matrices onto the spin factor of `n(x, y) + αβ`; the Cayley–Dickson stages are closed under product and conjugation, and the map restricts to `H₂(Cₖ) ≅ J(Cₖ ⊕ R)` |
 | `finite_subgroups` | For a faithful action on a finite free `Z[1/2]`-module of rank `n`: every finite subgroup preserves a finitely generated additive subgroup `L` with `Z[1/2] L = M`, has order at most `3^(n²)`, and lies in a maximal finite subgroup; if the stabilizers of all such `L` are finite, the maximal finite subgroups are the maximal members among them |
+| `trace_form` | The trace form `τ(x, y) = tr(L_{x ∘ y})` is invariant under Jordan automorphisms, and for finite free `A` the trace form of `S ⊗ A` is its scalar extension |
+| `trace_form_formally_real` | Over an ordered ring, a positive trace form gives formal reality |
+| `formallyReal_iff_traceForm_pos` | A finite-dimensional Jordan algebra over `ℝ` is formally real exactly when its trace form is positive on nonzero vectors |
+| `spinFactor_trace_form` | For a spin factor on a free module of rank `n`, `tr L_{(v, r)} = (n + 1) r`, `τ((v, r), (w, s)) = (n + 1)(r s + B(v, w))`, and `τ` is positive exactly when `B` is |
+| `trace_form_finite` | For a diagram over `Z[1/2]` with injective terminal maps and a terminal algebra with positive trace form, lattice stabilizers are finite and the maximal finite subgroups are the maximal lattice stabilizers |
 | `finite_stabilizers_of_form` | In the same setting, under a `G`-invariant `ℚ`-valued form with `β(x, x) > 0` for `x ≠ 0`, the stabilizers of all such `L` are finite, so the maximal finite subgroups are the maximal members among them |
 | `finite_at_two` | A group acting faithfully on a finite free `Z[1/2]`-module and preserving a form positive on nonzero vectors and anisotropic over `ℚ₂` is finite |
 | `spin_diagram_finite_at_two` | A spin-factor diagram over `Z[1/2]` with positive form, whose top piece is anisotropic over `ℚ₂`, has finite `G_F(Z[1/2])` |
