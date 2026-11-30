@@ -537,6 +537,68 @@ theorem finite_stabilizers_of_form {M : Type u} [AddCommGroup M] [Module ZHalf M
           Submodule.span ZHalf (L : Set M) = ⊤ ∧ K = ZHalf.stabilizer ρ L) K := by
   sorry
 
+/-- **The trace form**. For a Jordan algebra `A` over `R`, the trace form is
+`τ(x, y) = tr(L_{x ∘ y})`. It is invariant under every Jordan automorphism, and for `A` finite free
+the trace form of `S ⊗ A` over `S` is the scalar extension of `τ`. -/
+theorem trace_form {R : Type u} [CommRing R] [Invertible (2 : R)] {A : Type v} [JordanAlgebra R A]
+    [Module.Free R A] [Module.Finite R A] (S : Type u') [CommRing S] [Algebra R S] :
+    (∀ x y : A, JordanAlgebra.traceForm R A x y =
+        LinearMap.trace R A (LinearMap.mulLeft R (x * y))) ∧
+      (∀ (g : JordanAlgebra.jordanAut R A) (x y : A),
+        JordanAlgebra.traceForm R A (g x) (g y) = JordanAlgebra.traceForm R A x y) ∧
+      ∀ (s t : S) (a b : A), JordanAlgebra.traceForm S (S ⊗[R] A) (s ⊗ₜ a) (t ⊗ₜ b) =
+        s * t * algebraMap R S (JordanAlgebra.traceForm R A a b) := by
+  sorry
+
+/-- **A positive trace form gives formal reality**. Over an ordered ring, a Jordan algebra whose
+trace form is positive on nonzero vectors is formally real. -/
+theorem trace_form_formally_real {R : Type u} [CommRing R] [PartialOrder R]
+    [IsOrderedAddMonoid R] {A : Type v} [JordanAlgebra R A]
+    (hpos : ∀ x : A, x ≠ 0 → 0 < JordanAlgebra.traceForm R A x x) : IsFormallyReal R A := by
+  sorry
+
+/-- **Formal reality is positivity of the trace form**. A finite-dimensional Jordan algebra over
+`ℝ` is formally real exactly when its trace form `τ(x, y) = tr(L_{x ∘ y})` is positive on nonzero
+vectors. -/
+theorem formallyReal_iff_traceForm_pos {A : Type v} [JordanAlgebra ℝ A]
+    [FiniteDimensional ℝ A] :
+    IsFormallyReal ℝ A ↔ ∀ x : A, x ≠ 0 → 0 < JordanAlgebra.traceForm ℝ A x x := by
+  sorry
+
+/-- **The trace form of a spin factor**. For a symmetric form `B` on a finite free module `V` of
+rank `n`, `tr L_{(v, r)} = (n + 1) r` and `τ((v, r), (w, s)) = (n + 1) (r s + B(v, w))`; over an
+ordered ring, `τ` is positive on nonzero vectors exactly when `B` is. -/
+theorem spinFactor_trace_form {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {V : Type v} [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V]
+    (B : LinearMap.BilinForm R V) (hB : B.IsSymm) :
+    letI := SpinFactor.jordanAlgebra B hB
+    (∀ z : SpinFactor R V B, LinearMap.trace R (SpinFactor R V B) (LinearMap.mulLeft R z) =
+        ((Module.finrank R V : R) + 1) * z.2) ∧
+      (∀ z w : SpinFactor R V B, JordanAlgebra.traceForm R (SpinFactor R V B) z w =
+        ((Module.finrank R V : R) + 1) * (B z.1 w.1 + z.2 * w.2)) ∧
+      ((∀ z : SpinFactor R V B, z ≠ 0 → 0 < JordanAlgebra.traceForm R (SpinFactor R V B) z z) ↔
+        ∀ v : V, v ≠ 0 → 0 < B v v) := by
+  sorry
+
+/-- **Finite lattice stabilizers from the trace form**. For a diagram over `Z[1/2]` with injective
+terminal maps and a finite free terminal algebra whose trace form is positive on nonzero vectors,
+the stabilizer in `G_F(Z[1/2])` of every finitely generated additive subgroup `L` of the terminal
+algebra with `Z[1/2] L = F(+)` is finite, and the maximal finite subgroups are the maximal members
+among these stabilizers. -/
+theorem trace_form_finite {I : Type w} [Category.{w'} I] [TerminallyPointed I]
+    (F : JordanDiagram.{0, v} ZHalf I) [Module.Free ZHalf F.TerminalJordanAlgebra]
+    [Module.Finite ZHalf F.TerminalJordanAlgebra] (hν : ∀ i, Function.Injective (F.ν i))
+    (hpos : ∀ x : F.TerminalJordanAlgebra, x ≠ 0 →
+      0 < ZHalf.toRat (JordanAlgebra.traceForm ZHalf F.TerminalJordanAlgebra x x)) :
+    (∀ L : Submodule ℤ F.TerminalJordanAlgebra, L.FG →
+        Submodule.span ZHalf (L : Set F.TerminalJordanAlgebra) = ⊤ →
+        Finite (ZHalf.stabilizer F.terminalRep L)) ∧
+      ∀ K : Subgroup F.autGroup, Maximal (fun K : Subgroup F.autGroup => Finite K) K ↔
+        Maximal (fun K : Subgroup F.autGroup => ∃ L : Submodule ℤ F.TerminalJordanAlgebra, L.FG ∧
+          Submodule.span ZHalf (L : Set F.TerminalJordanAlgebra) = ⊤ ∧
+          K = ZHalf.stabilizer F.terminalRep L) K := by
+  sorry
+
 open Matrix in
 /-- **Finiteness at `2` for groups preserving a form**. A group acting faithfully on a finite free
 `Z[1/2]`-module and preserving a form `β` with `β(x, x) > 0` for `x ≠ 0` (read in `ℚ`) that is

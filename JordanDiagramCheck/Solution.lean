@@ -461,6 +461,57 @@ theorem finite_stabilizers_of_form {M : Type u} [AddCommGroup M] [Module ZHalf M
     ZHalf.finite_stabilizer_of_form hρ β hpos hinv ⟨h1, h2⟩
   exact ⟨hfin, (finite_subgroups ρ hρ).2 hfin⟩
 
+theorem trace_form {R : Type u} [CommRing R] [Invertible (2 : R)] {A : Type v} [JordanAlgebra R A]
+    [Module.Free R A] [Module.Finite R A] (S : Type u') [CommRing S] [Algebra R S] :
+    (∀ x y : A, JordanAlgebra.traceForm R A x y =
+        LinearMap.trace R A (LinearMap.mulLeft R (x * y))) ∧
+      (∀ (g : JordanAlgebra.jordanAut R A) (x y : A),
+        JordanAlgebra.traceForm R A (g x) (g y) = JordanAlgebra.traceForm R A x y) ∧
+      ∀ (s t : S) (a b : A), JordanAlgebra.traceForm S (S ⊗[R] A) (s ⊗ₜ a) (t ⊗ₜ b) =
+        s * t * algebraMap R S (JordanAlgebra.traceForm R A a b) :=
+  ⟨JordanAlgebra.traceForm_apply, JordanAlgebra.traceForm_jordanAut,
+    JordanAlgebra.traceForm_tmul S⟩
+
+theorem trace_form_formally_real {R : Type u} [CommRing R] [PartialOrder R]
+    [IsOrderedAddMonoid R] {A : Type v} [JordanAlgebra R A]
+    (hpos : ∀ x : A, x ≠ 0 → 0 < JordanAlgebra.traceForm R A x x) : IsFormallyReal R A :=
+  JordanAlgebra.isFormallyReal_of_traceForm_pos hpos
+
+theorem formallyReal_iff_traceForm_pos {A : Type v} [JordanAlgebra ℝ A]
+    [FiniteDimensional ℝ A] :
+    IsFormallyReal ℝ A ↔ ∀ x : A, x ≠ 0 → 0 < JordanAlgebra.traceForm ℝ A x x :=
+  JordanAlgebra.isFormallyReal_iff_traceForm_pos
+
+theorem spinFactor_trace_form {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {V : Type v} [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V]
+    (B : LinearMap.BilinForm R V) (hB : B.IsSymm) :
+    letI := SpinFactor.jordanAlgebra B hB
+    (∀ z : SpinFactor R V B, LinearMap.trace R (SpinFactor R V B) (LinearMap.mulLeft R z) =
+        ((Module.finrank R V : R) + 1) * z.2) ∧
+      (∀ z w : SpinFactor R V B, JordanAlgebra.traceForm R (SpinFactor R V B) z w =
+        ((Module.finrank R V : R) + 1) * (B z.1 w.1 + z.2 * w.2)) ∧
+      ((∀ z : SpinFactor R V B, z ≠ 0 → 0 < JordanAlgebra.traceForm R (SpinFactor R V B) z z) ↔
+        ∀ v : V, v ≠ 0 → 0 < B v v) :=
+  ⟨SpinFactor.trace_mulLeft B, SpinFactor.traceForm_eq hB, SpinFactor.traceForm_pos_iff hB⟩
+
+theorem trace_form_finite {I : Type w} [Category.{w'} I] [TerminallyPointed I]
+    (F : JordanDiagram.{0, v} ZHalf I) [Module.Free ZHalf F.TerminalJordanAlgebra]
+    [Module.Finite ZHalf F.TerminalJordanAlgebra] (hν : ∀ i, Function.Injective (F.ν i))
+    (hpos : ∀ x : F.TerminalJordanAlgebra, x ≠ 0 →
+      0 < ZHalf.toRat (JordanAlgebra.traceForm ZHalf F.TerminalJordanAlgebra x x)) :
+    (∀ L : Submodule ℤ F.TerminalJordanAlgebra, L.FG →
+        Submodule.span ZHalf (L : Set F.TerminalJordanAlgebra) = ⊤ →
+        Finite (ZHalf.stabilizer F.terminalRep L)) ∧
+      ∀ K : Subgroup F.autGroup, Maximal (fun K : Subgroup F.autGroup => Finite K) K ↔
+        Maximal (fun K : Subgroup F.autGroup => ∃ L : Submodule ℤ F.TerminalJordanAlgebra, L.FG ∧
+          Submodule.span ZHalf (L : Set F.TerminalJordanAlgebra) = ⊤ ∧
+          K = ZHalf.stabilizer F.terminalRep L) K := by
+  refine ⟨fun L h1 h2 => JordanDiagram.finite_stabilizer_of_traceForm hν hpos ⟨h1, h2⟩,
+    fun K => ?_⟩
+  rw [JordanDiagram.maximal_finite_iff_of_traceForm hν hpos K]
+  refine Iff.of_eq (congrArg (fun P => Maximal P K) (funext fun K' => propext ?_))
+  exact ⟨fun ⟨L, hL, h⟩ => ⟨L, hL.1, hL.2, h⟩, fun ⟨L, h1, h2, h⟩ => ⟨L, ⟨h1, h2⟩, h⟩⟩
+
 open Matrix in
 theorem finite_at_two {M : Type u} [AddCommMonoid M] [Module ZHalf M] {ι : Type} [Fintype ι]
     [DecidableEq ι] (b : Module.Basis ι ZHalf M) {G : Type v} [Group G] (ρ : G →* (M ≃ₗ[ZHalf] M))
