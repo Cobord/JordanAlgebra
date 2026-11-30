@@ -30,7 +30,10 @@ public import JordanDiagram.Algebra.SquareZero
 public import JordanDiagram.Algebra.TwistedDescent
 public import JordanDiagram.Algebra.StabilizerFinite
 public import JordanDiagram.Algebra.SpinFactorFormallyReal
+public import JordanDiagram.Algebra.SpinFactorTraceForm
 public import JordanDiagram.Algebra.Tower
+public import JordanDiagram.Algebra.TraceForm
+public import JordanDiagram.Algebra.TraceFormPositive
 
 -- General constructions missing from Mathlib (candidates for upstreaming).
 public import JordanDiagram.MathlibMissing.AnisotropicBound
@@ -70,6 +73,7 @@ public import JordanDiagram.Diagram.GroupScheme
 public import JordanDiagram.Diagram.Product
 public import JordanDiagram.Diagram.SpinFactor
 public import JordanDiagram.Diagram.SpinFactorFinite
+public import JordanDiagram.Diagram.TraceFormFinite
 public import JordanDiagram.Diagram.Twisted
 public import JordanDiagram.Diagram.TwistedGeneral
 public import JordanDiagram.Diagram.Wedge
